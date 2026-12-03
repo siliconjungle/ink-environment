@@ -34,9 +34,9 @@ For a production build, use `npm run build` and `npm run preview`. Serve
 The application uses a service worker to serve locally compiled bundles from
 Cache Storage, with a namespace restricted to this environment's bundle URLs.
 No cross-origin isolation headers or compilation server are required.
-The first packed compilation downloads roughly 90 MB of Clang/LLVM and C headers;
-state-only compilation needs the approximately 3.7 MiB Ink compiler. Assets are
-loaded from the same deployment. Code and inputs are never sent to a server.
+Compilation loads the pinned Ink compiler Wasm module; execution loads the
+JavaScript runtime and any required WebGPU assets from the same deployment.
+Code and inputs are never sent to a server.
 
 ## Execution and measurements
 
@@ -61,7 +61,7 @@ const environment = mountEnvironment(document.querySelector('#editor'), {
 ```
 
 Deploy the companion `dist/app/` assets beside `compilerUrl` (compiler, runtime,
-Clang, bundle service worker and runtime assets). Worker assets beside the
+bundle service worker and WebGPU assets). Worker assets beside the
 package module must also be served. `dispose()` stops pending work and removes the
 editor. Draft storage is optional; compiled bundles and profiles use browser caches.
 
